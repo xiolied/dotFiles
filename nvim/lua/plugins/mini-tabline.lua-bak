@@ -1,0 +1,18 @@
+-- mini.tabline
+vim.pack.add({ "https://github.com/nvim-mini/mini.tabline" })
+require("mini.tabline").setup()
+local function set_tabline_colors()
+	vim.api.nvim_set_hl(0, "MiniTablineCurrent", { fg = "#cdcdcd", bg = "#252530", bold = true })
+	vim.api.nvim_set_hl(0, "MiniTablineVisible", { fg = "#cdcdcd", bg = "#252530" })
+	vim.api.nvim_set_hl(0, "MiniTablineHidden", { fg = "#88889b", bg = "#141415" })
+	vim.api.nvim_set_hl(0, "MiniTablineModifiedCurrent", { fg = "#e8b589", bg = "#252530", bold = true })
+	vim.api.nvim_set_hl(0, "MiniTablineModifiedVisible", { fg = "#e8b589", bg = "#141415" })
+	vim.api.nvim_set_hl(0, "MiniTablineModifiedHidden", { fg = "#e8b589", bg = "#141415" })
+	vim.api.nvim_set_hl(0, "MiniTablineFill", { fg = "#141415", bg = "#0d0d0e" })
+end
+set_tabline_colors()
+-- Reapply whenever your colorscheme changes so it doesn't overwrite your colors
+vim.api.nvim_create_autocmd("ColorScheme", {
+	group = vim.api.nvim_create_augroup("MiniTablineColors", { clear = true }),
+	callback = set_tabline_colors,
+})
